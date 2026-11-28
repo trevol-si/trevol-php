@@ -8,8 +8,8 @@ namespace Trevol\Generado;
 
 final class Tablas
 {
-    public const VERSION = '0.6.0';
-    public const API_VERSION = '2026-11-18';
+    public const VERSION = '0.7.0';
+    public const API_VERSION = '2026-11-28';
 
     /** seguro: GET, preview, PATCH y todo POST/PUT con Idempotency-Key que no devuelva un secreto una sola vez. solo_429: el resto. llave: api_o_administracion (tvl_, o tva_ con Trevol-Company y Trevol-Environment), administracion (solo tva_) o ninguna. */
     public const OPERACIONES = [

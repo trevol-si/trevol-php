@@ -185,7 +185,7 @@ final class LlaveAdministracionTest extends TestCase
         $this->assertSame('Bearer ' . Banco::LLAVE_ADMIN_TEST, $c['authorization']);
         $this->assertSame(Banco::EMPRESA, $c['trevol-company']);
         $this->assertSame('test', $c['trevol-environment']);
-        $this->assertSame('2026-11-18', $c['trevol-version']);
+        $this->assertSame('2026-11-28', $c['trevol-version']);
     }
 
     public function testConTvaLiveElAmbienteEsLive(): void
@@ -644,7 +644,7 @@ final class LlaveAdministracionTest extends TestCase
             $this->assertStringContainsString('account', $salida);
         }
         $this->assertSame(
-            ['environment' => 'test', 'apiVersion' => '2026-11-18', 'keyType' => 'account', 'company' => Banco::EMPRESA],
+            ['environment' => 'test', 'apiVersion' => '2026-11-28', 'keyType' => 'account', 'company' => Banco::EMPRESA],
             $t->__debugInfo(),
         );
     }
