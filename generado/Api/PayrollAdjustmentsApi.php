@@ -156,7 +156,7 @@ class PayrollAdjustmentsApi
      *
      * @param  string $id id (required)
      * @param  \Trevol\Generado\Model\PayrollAdjustmentInput $payroll_adjustment_input payroll_adjustment_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['correctPayrollAdjustment'] to see the possible values for this operation
      *
      * @throws \Trevol\Generado\ApiException on non-2xx response or if the response body is not in the expected format
@@ -176,7 +176,7 @@ class PayrollAdjustmentsApi
      *
      * @param  string $id (required)
      * @param  \Trevol\Generado\Model\PayrollAdjustmentInput $payroll_adjustment_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['correctPayrollAdjustment'] to see the possible values for this operation
      *
      * @throws \Trevol\Generado\ApiException on non-2xx response or if the response body is not in the expected format
@@ -319,7 +319,7 @@ class PayrollAdjustmentsApi
      *
      * @param  string $id (required)
      * @param  \Trevol\Generado\Model\PayrollAdjustmentInput $payroll_adjustment_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['correctPayrollAdjustment'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -342,7 +342,7 @@ class PayrollAdjustmentsApi
      *
      * @param  string $id (required)
      * @param  \Trevol\Generado\Model\PayrollAdjustmentInput $payroll_adjustment_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['correctPayrollAdjustment'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -394,7 +394,7 @@ class PayrollAdjustmentsApi
      *
      * @param  string $id (required)
      * @param  \Trevol\Generado\Model\PayrollAdjustmentInput $payroll_adjustment_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['correctPayrollAdjustment'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -520,7 +520,7 @@ class PayrollAdjustmentsApi
      * Emitir una nota de ajuste de nómina
      *
      * @param  \Trevol\Generado\Model\PayrollAdjustmentInput $payroll_adjustment_input payroll_adjustment_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createPayrollAdjustment'] to see the possible values for this operation
      *
      * @throws \Trevol\Generado\ApiException on non-2xx response or if the response body is not in the expected format
@@ -539,7 +539,7 @@ class PayrollAdjustmentsApi
      * Emitir una nota de ajuste de nómina
      *
      * @param  \Trevol\Generado\Model\PayrollAdjustmentInput $payroll_adjustment_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createPayrollAdjustment'] to see the possible values for this operation
      *
      * @throws \Trevol\Generado\ApiException on non-2xx response or if the response body is not in the expected format
@@ -737,7 +737,7 @@ class PayrollAdjustmentsApi
      * Emitir una nota de ajuste de nómina
      *
      * @param  \Trevol\Generado\Model\PayrollAdjustmentInput $payroll_adjustment_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createPayrollAdjustment'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -759,7 +759,7 @@ class PayrollAdjustmentsApi
      * Emitir una nota de ajuste de nómina
      *
      * @param  \Trevol\Generado\Model\PayrollAdjustmentInput $payroll_adjustment_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createPayrollAdjustment'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -810,7 +810,7 @@ class PayrollAdjustmentsApi
      * Create request for operation 'createPayrollAdjustment'
      *
      * @param  \Trevol\Generado\Model\PayrollAdjustmentInput $payroll_adjustment_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createPayrollAdjustment'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException

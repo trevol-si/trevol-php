@@ -354,7 +354,7 @@ class ItemTax implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets code
      *
-     * @param string $code Código (texto).
+     * @param string $code Código (texto). También su nombre: `iva` (01), `ic` (02), `ica` (03), `inc` (04), `inc_bolsas` (22), `ibua` (34), `icui` (35).
      *
      * @return self
      */

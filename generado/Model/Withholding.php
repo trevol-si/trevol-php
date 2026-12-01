@@ -329,7 +329,7 @@ class Withholding implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets code
      *
-     * @param string $code Código (texto).
+     * @param string $code Código (texto). También su nombre: `reteiva` (05), `reterenta` (06), `reteica` (07).
      *
      * @return self
      */

@@ -88,7 +88,8 @@ class Payroll implements ModelInterface, ArrayAccess, \JsonSerializable
         'dian' => '\Trevol\Generado\Model\DianResult',
         'files' => '\Trevol\Generado\Model\PayrollFiles',
         'created_at' => '\DateTime',
-        'updated_at' => '\DateTime'
+        'updated_at' => '\DateTime',
+        'file_urls' => '\Trevol\Generado\Model\PayrollFileUrls'
     ];
 
     /**
@@ -129,7 +130,8 @@ class Payroll implements ModelInterface, ArrayAccess, \JsonSerializable
         'dian' => null,
         'files' => null,
         'created_at' => 'date-time',
-        'updated_at' => 'date-time'
+        'updated_at' => 'date-time',
+        'file_urls' => null
     ];
 
     /**
@@ -168,7 +170,8 @@ class Payroll implements ModelInterface, ArrayAccess, \JsonSerializable
         'dian' => false,
         'files' => false,
         'created_at' => false,
-        'updated_at' => true
+        'updated_at' => true,
+        'file_urls' => false
     ];
 
     /**
@@ -287,7 +290,8 @@ class Payroll implements ModelInterface, ArrayAccess, \JsonSerializable
         'dian' => 'dian',
         'files' => 'files',
         'created_at' => 'created_at',
-        'updated_at' => 'updated_at'
+        'updated_at' => 'updated_at',
+        'file_urls' => 'file_urls'
     ];
 
     /**
@@ -326,7 +330,8 @@ class Payroll implements ModelInterface, ArrayAccess, \JsonSerializable
         'dian' => 'setDian',
         'files' => 'setFiles',
         'created_at' => 'setCreatedAt',
-        'updated_at' => 'setUpdatedAt'
+        'updated_at' => 'setUpdatedAt',
+        'file_urls' => 'setFileUrls'
     ];
 
     /**
@@ -365,7 +370,8 @@ class Payroll implements ModelInterface, ArrayAccess, \JsonSerializable
         'dian' => 'getDian',
         'files' => 'getFiles',
         'created_at' => 'getCreatedAt',
-        'updated_at' => 'getUpdatedAt'
+        'updated_at' => 'getUpdatedAt',
+        'file_urls' => 'getFileUrls'
     ];
 
     /**
@@ -456,6 +462,7 @@ class Payroll implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('files', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
+        $this->setIfExists('file_urls', $data ?? [], null);
     }
 
     /**
@@ -1396,6 +1403,33 @@ class Payroll implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['updated_at'] = $updated_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets file_urls
+     *
+     * @return \Trevol\Generado\Model\PayrollFileUrls|null
+     */
+    public function getFileUrls()
+    {
+        return $this->container['file_urls'];
+    }
+
+    /**
+     * Sets file_urls
+     *
+     * @param \Trevol\Generado\Model\PayrollFileUrls|null $file_urls La URL de cada archivo (la misma ruta `GET …/{id}/{archivo}`, con tu llave), o `null` mientras la DIAN no lo valida.
+     *
+     * @return self
+     */
+    public function setFileUrls($file_urls)
+    {
+        if (is_null($file_urls)) {
+            throw new \InvalidArgumentException('non-nullable file_urls cannot be null');
+        }
+        $this->container['file_urls'] = $file_urls;
 
         return $this;
     }

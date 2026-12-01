@@ -312,7 +312,7 @@ class PaymentMethod implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets code
      *
-     * @param string $code Código (texto).
+     * @param string $code Código (texto). También su nombre: `undefined` (1), `cash` (10), `check` (20), `bank_deposit` (42), `transfer` (47), `credit_card` (48), `debit_card` (49), `digital_wallet` (98), `other` (ZZZ).
      *
      * @return self
      */

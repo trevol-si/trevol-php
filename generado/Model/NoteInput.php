@@ -711,7 +711,7 @@ class NoteInput implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets concept
      *
-     * @param string $concept Concepto de corrección: NC 1–6, ND 1–4.
+     * @param string $concept Concepto de corrección: NC 1–6, ND 1–4. En la nota crédito también su nombre: `return` (1), `void` (2), `discount` (3), `price_adjustment` (4), `early_payment_discount` (5), `volume_discount` (6); en la débito: `interest` (1), `expenses` (2), `value_change` (3), `other` (4).
      *
      * @return self
      */

@@ -78,7 +78,8 @@ class CatalogItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'mandator' => '\Trevol\Generado\Model\ItemMandator',
         'consignment' => '\Trevol\Generado\Model\ItemConsignment',
         'notary' => '\Trevol\Generado\Model\ItemNotary',
-        'properties' => '\Trevol\Generado\Model\ItemProperty[]'
+        'properties' => '\Trevol\Generado\Model\ItemProperty[]',
+        'vat' => 'string'
     ];
 
     /**
@@ -109,7 +110,8 @@ class CatalogItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'mandator' => null,
         'consignment' => null,
         'notary' => null,
-        'properties' => null
+        'properties' => null,
+        'vat' => null
     ];
 
     /**
@@ -138,7 +140,8 @@ class CatalogItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'mandator' => false,
         'consignment' => false,
         'notary' => false,
-        'properties' => false
+        'properties' => false,
+        'vat' => false
     ];
 
     /**
@@ -247,7 +250,8 @@ class CatalogItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'mandator' => 'mandator',
         'consignment' => 'consignment',
         'notary' => 'notary',
-        'properties' => 'properties'
+        'properties' => 'properties',
+        'vat' => 'vat'
     ];
 
     /**
@@ -276,7 +280,8 @@ class CatalogItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'mandator' => 'setMandator',
         'consignment' => 'setConsignment',
         'notary' => 'setNotary',
-        'properties' => 'setProperties'
+        'properties' => 'setProperties',
+        'vat' => 'setVat'
     ];
 
     /**
@@ -305,7 +310,8 @@ class CatalogItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'mandator' => 'getMandator',
         'consignment' => 'getConsignment',
         'notary' => 'getNotary',
-        'properties' => 'getProperties'
+        'properties' => 'getProperties',
+        'vat' => 'getVat'
     ];
 
     /**
@@ -386,6 +392,7 @@ class CatalogItem implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('consignment', $data ?? [], null);
         $this->setIfExists('notary', $data ?? [], null);
         $this->setIfExists('properties', $data ?? [], null);
+        $this->setIfExists('vat', $data ?? [], null);
     }
 
     /**
@@ -993,6 +1000,33 @@ class CatalogItem implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable properties cannot be null');
         }
         $this->container['properties'] = $properties;
+
+        return $this;
+    }
+
+    /**
+     * Gets vat
+     *
+     * @return string|null
+     */
+    public function getVat()
+    {
+        return $this->container['vat'];
+    }
+
+    /**
+     * Sets vat
+     *
+     * @param string|null $vat Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`.
+     *
+     * @return self
+     */
+    public function setVat($vat)
+    {
+        if (is_null($vat)) {
+            throw new \InvalidArgumentException('non-nullable vat cannot be null');
+        }
+        $this->container['vat'] = $vat;
 
         return $this;
     }

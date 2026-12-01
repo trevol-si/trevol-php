@@ -21,7 +21,7 @@ final class IdempotenciaTest extends TestCase
         $b->trevol->invoices->createInvoice(Banco::ENTRADA_FACTURA);
         $claves = array_map(static fn ($p) => $p['cabeceras']['idempotency-key'] ?? null, $b->peticiones);
         $this->assertCount(3, $claves);
-        $this->assertSame(['00000000-0000-4000-8000-000000000001'], array_values(array_unique($claves)));
+        $this->assertSame(['trevol-sdk:00000000-0000-4000-8000-000000000001'], array_values(array_unique($claves)));
         $this->assertCount(1, array_unique(array_column($b->peticiones, 'cuerpo'))); // el cuerpo viaja entero en cada intento
         $this->assertStringContainsString('"external_id":"VENTA-2026-000123"', str_replace(' ', '', $b->peticiones[2]['cuerpo']));
         $this->assertCount(2, $b->esperas);
@@ -59,7 +59,7 @@ final class IdempotenciaTest extends TestCase
             $b->trevol->invoices->createInvoice(Banco::ENTRADA_FACTURA);
             $this->fail('debía lanzar');
         } catch (DianRejectedException $e) {
-            $this->assertSame('00000000-0000-4000-8000-000000000001', $e->getIdempotencyKey());
+            $this->assertSame('trevol-sdk:00000000-0000-4000-8000-000000000001', $e->getIdempotencyKey());
         }
     }
 

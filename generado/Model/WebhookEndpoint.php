@@ -590,7 +590,7 @@ class WebhookEndpoint implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets catalog_version
      *
-     * @param int|null $catalog_version Qué catálogo recibe con `[\"*\"]`: `1` = el de la fase 2 (facturas, notas, saldo, numeración y certificado); `2` = también documento soporte, documento equivalente, nómina y eventos RADIAN; `3` = también lo recibido, la sincronización con la DIAN, la numeración automática, los lotes y la contingencia; `4` = también los clientes y productos del catálogo, el rango de numeración agotado y los reportes asíncronos. Un endpoint queda en el catálogo con que se guardó hasta que guardes de nuevo su lista de eventos (PATCH `events`) o actives `follow_latest_catalog`; los nuevos nacen en 4. Una lista explícita siempre recibe lo que pide.
+     * @param int|null $catalog_version Qué catálogo recibe con `[\"*\"]`: `1` = el de la fase 2 (facturas, notas, saldo, numeración y certificado); `2` = también documento soporte, documento equivalente, nómina y eventos RADIAN; `3` = también lo recibido, la sincronización con la DIAN, la numeración automática, los lotes y la contingencia; `4` = también los clientes y productos del catálogo, el rango de numeración agotado y los reportes asíncronos. Un endpoint queda en el catálogo con que se guardó hasta que guardes de nuevo su lista de eventos (PATCH `events`); un `[\"*\"]` nuevo sigue el catálogo más nuevo salvo que pongas `follow_latest_catalog: false`. Una lista explícita siempre recibe lo que pide.
      *
      * @return self
      */
@@ -688,7 +688,7 @@ class WebhookEndpoint implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets follow_latest_catalog
      *
-     * @param bool|null $follow_latest_catalog Con `events: [\"*\"]`, recibe el catálogo más nuevo sin volver a guardar la lista (y `catalog_version` dice ese catálogo). Por defecto false: un `[\"*\"]` se queda en el catálogo con que se guardó. Tu receptor tiene que ignorar los tipos que no conoce.
+     * @param bool|null $follow_latest_catalog Con `events: [\"*\"]`, recibe el catálogo más nuevo sin volver a guardar la lista (y `catalog_version` dice ese catálogo). Un `[\"*\"]` nace con true. Tu receptor tiene que ignorar los tipos que no conoce.
      *
      * @return self
      */

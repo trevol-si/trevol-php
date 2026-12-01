@@ -136,7 +136,7 @@ class DianSyncsApi
      *
      * Sincronizar con la DIAN
      *
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  \Trevol\Generado\Model\DianSyncInput|null $dian_sync_input dian_sync_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createDianSync'] to see the possible values for this operation
      *
@@ -155,7 +155,7 @@ class DianSyncsApi
      *
      * Sincronizar con la DIAN
      *
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  \Trevol\Generado\Model\DianSyncInput|null $dian_sync_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createDianSync'] to see the possible values for this operation
      *
@@ -325,7 +325,7 @@ class DianSyncsApi
      *
      * Sincronizar con la DIAN
      *
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  \Trevol\Generado\Model\DianSyncInput|null $dian_sync_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createDianSync'] to see the possible values for this operation
      *
@@ -347,7 +347,7 @@ class DianSyncsApi
      *
      * Sincronizar con la DIAN
      *
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  \Trevol\Generado\Model\DianSyncInput|null $dian_sync_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createDianSync'] to see the possible values for this operation
      *
@@ -398,7 +398,7 @@ class DianSyncsApi
     /**
      * Create request for operation 'createDianSync'
      *
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  \Trevol\Generado\Model\DianSyncInput|null $dian_sync_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createDianSync'] to see the possible values for this operation
      *

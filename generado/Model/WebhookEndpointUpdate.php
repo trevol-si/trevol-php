@@ -602,7 +602,7 @@ class WebhookEndpointUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets follow_latest_catalog
      *
-     * @param bool|null $follow_latest_catalog Solo con `events: [\"*\"]` (si no, 422 en `/follow_latest_catalog`): el endpoint sigue el catálogo más nuevo. Cambiar a una lista explícita lo apaga.
+     * @param bool|null $follow_latest_catalog Opcional. Con `events: [\"*\"]` vale true por defecto: el endpoint recibe todos los tipos, también los que se agreguen. `false` lo deja en el catálogo vigente. Solo con `[\"*\"]` (si no, 422 en `/follow_latest_catalog`).
      *
      * @return self
      */

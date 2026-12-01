@@ -478,7 +478,7 @@ class NumberingRequestsApi
      * Pedir una numeración nueva (formulario 1302)
      *
      * @param  \Trevol\Generado\Model\NumberingRequestInput $numbering_request_input numbering_request_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createNumberingRequest'] to see the possible values for this operation
      *
      * @throws \Trevol\Generado\ApiException on non-2xx response or if the response body is not in the expected format
@@ -497,7 +497,7 @@ class NumberingRequestsApi
      * Pedir una numeración nueva (formulario 1302)
      *
      * @param  \Trevol\Generado\Model\NumberingRequestInput $numbering_request_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createNumberingRequest'] to see the possible values for this operation
      *
      * @throws \Trevol\Generado\ApiException on non-2xx response or if the response body is not in the expected format
@@ -667,7 +667,7 @@ class NumberingRequestsApi
      * Pedir una numeración nueva (formulario 1302)
      *
      * @param  \Trevol\Generado\Model\NumberingRequestInput $numbering_request_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createNumberingRequest'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -689,7 +689,7 @@ class NumberingRequestsApi
      * Pedir una numeración nueva (formulario 1302)
      *
      * @param  \Trevol\Generado\Model\NumberingRequestInput $numbering_request_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createNumberingRequest'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -740,7 +740,7 @@ class NumberingRequestsApi
      * Create request for operation 'createNumberingRequest'
      *
      * @param  \Trevol\Generado\Model\NumberingRequestInput $numbering_request_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createNumberingRequest'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException

@@ -91,7 +91,8 @@ class EquivalentDocument implements ModelInterface, ArrayAccess, \JsonSerializab
         'origin_note' => '\Trevol\Generado\Model\OriginNote',
         'contingency' => '\Trevol\Generado\Model\EquivalentDocumentContingency',
         'pdf_design_id' => 'string',
-        'pdf_design' => '\Trevol\Generado\Model\PdfDesignApplied'
+        'pdf_design' => '\Trevol\Generado\Model\PdfDesignApplied',
+        'file_urls' => '\Trevol\Generado\Model\DocumentFileUrls'
     ];
 
     /**
@@ -135,7 +136,8 @@ class EquivalentDocument implements ModelInterface, ArrayAccess, \JsonSerializab
         'origin_note' => null,
         'contingency' => null,
         'pdf_design_id' => null,
-        'pdf_design' => null
+        'pdf_design' => null,
+        'file_urls' => null
     ];
 
     /**
@@ -177,7 +179,8 @@ class EquivalentDocument implements ModelInterface, ArrayAccess, \JsonSerializab
         'origin_note' => false,
         'contingency' => true,
         'pdf_design_id' => true,
-        'pdf_design' => true
+        'pdf_design' => true,
+        'file_urls' => false
     ];
 
     /**
@@ -299,7 +302,8 @@ class EquivalentDocument implements ModelInterface, ArrayAccess, \JsonSerializab
         'origin_note' => 'origin_note',
         'contingency' => 'contingency',
         'pdf_design_id' => 'pdf_design_id',
-        'pdf_design' => 'pdf_design'
+        'pdf_design' => 'pdf_design',
+        'file_urls' => 'file_urls'
     ];
 
     /**
@@ -341,7 +345,8 @@ class EquivalentDocument implements ModelInterface, ArrayAccess, \JsonSerializab
         'origin_note' => 'setOriginNote',
         'contingency' => 'setContingency',
         'pdf_design_id' => 'setPdfDesignId',
-        'pdf_design' => 'setPdfDesign'
+        'pdf_design' => 'setPdfDesign',
+        'file_urls' => 'setFileUrls'
     ];
 
     /**
@@ -383,7 +388,8 @@ class EquivalentDocument implements ModelInterface, ArrayAccess, \JsonSerializab
         'origin_note' => 'getOriginNote',
         'contingency' => 'getContingency',
         'pdf_design_id' => 'getPdfDesignId',
-        'pdf_design' => 'getPdfDesign'
+        'pdf_design' => 'getPdfDesign',
+        'file_urls' => 'getFileUrls'
     ];
 
     /**
@@ -477,6 +483,7 @@ class EquivalentDocument implements ModelInterface, ArrayAccess, \JsonSerializab
         $this->setIfExists('contingency', $data ?? [], null);
         $this->setIfExists('pdf_design_id', $data ?? [], null);
         $this->setIfExists('pdf_design', $data ?? [], null);
+        $this->setIfExists('file_urls', $data ?? [], null);
     }
 
     /**
@@ -1519,6 +1526,33 @@ class EquivalentDocument implements ModelInterface, ArrayAccess, \JsonSerializab
             }
         }
         $this->container['pdf_design'] = $pdf_design;
+
+        return $this;
+    }
+
+    /**
+     * Gets file_urls
+     *
+     * @return \Trevol\Generado\Model\DocumentFileUrls|null
+     */
+    public function getFileUrls()
+    {
+        return $this->container['file_urls'];
+    }
+
+    /**
+     * Sets file_urls
+     *
+     * @param \Trevol\Generado\Model\DocumentFileUrls|null $file_urls La URL de cada archivo (la misma ruta `GET …/{id}/{archivo}`, con tu llave), o `null` mientras la DIAN no lo valida.
+     *
+     * @return self
+     */
+    public function setFileUrls($file_urls)
+    {
+        if (is_null($file_urls)) {
+            throw new \InvalidArgumentException('non-nullable file_urls cannot be null');
+        }
+        $this->container['file_urls'] = $file_urls;
 
         return $this;
     }

@@ -137,7 +137,7 @@ class InvoiceBatchesApi
      * Emitir un lote de facturas
      *
      * @param  \Trevol\Generado\Model\InvoiceBatchInput $invoice_batch_input invoice_batch_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createInvoiceBatch'] to see the possible values for this operation
      *
      * @throws \Trevol\Generado\ApiException on non-2xx response or if the response body is not in the expected format
@@ -156,7 +156,7 @@ class InvoiceBatchesApi
      * Emitir un lote de facturas
      *
      * @param  \Trevol\Generado\Model\InvoiceBatchInput $invoice_batch_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createInvoiceBatch'] to see the possible values for this operation
      *
      * @throws \Trevol\Generado\ApiException on non-2xx response or if the response body is not in the expected format
@@ -326,7 +326,7 @@ class InvoiceBatchesApi
      * Emitir un lote de facturas
      *
      * @param  \Trevol\Generado\Model\InvoiceBatchInput $invoice_batch_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createInvoiceBatch'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -348,7 +348,7 @@ class InvoiceBatchesApi
      * Emitir un lote de facturas
      *
      * @param  \Trevol\Generado\Model\InvoiceBatchInput $invoice_batch_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createInvoiceBatch'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -399,7 +399,7 @@ class InvoiceBatchesApi
      * Create request for operation 'createInvoiceBatch'
      *
      * @param  \Trevol\Generado\Model\InvoiceBatchInput $invoice_batch_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createInvoiceBatch'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException

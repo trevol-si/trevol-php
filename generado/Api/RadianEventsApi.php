@@ -146,7 +146,7 @@ class RadianEventsApi
      * Emitir un evento RADIAN
      *
      * @param  \Trevol\Generado\Model\RadianEventInput $radian_event_input radian_event_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createRadianEvent'] to see the possible values for this operation
      *
      * @throws \Trevol\Generado\ApiException on non-2xx response or if the response body is not in the expected format
@@ -165,7 +165,7 @@ class RadianEventsApi
      * Emitir un evento RADIAN
      *
      * @param  \Trevol\Generado\Model\RadianEventInput $radian_event_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createRadianEvent'] to see the possible values for this operation
      *
      * @throws \Trevol\Generado\ApiException on non-2xx response or if the response body is not in the expected format
@@ -363,7 +363,7 @@ class RadianEventsApi
      * Emitir un evento RADIAN
      *
      * @param  \Trevol\Generado\Model\RadianEventInput $radian_event_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createRadianEvent'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -385,7 +385,7 @@ class RadianEventsApi
      * Emitir un evento RADIAN
      *
      * @param  \Trevol\Generado\Model\RadianEventInput $radian_event_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createRadianEvent'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -436,7 +436,7 @@ class RadianEventsApi
      * Create request for operation 'createRadianEvent'
      *
      * @param  \Trevol\Generado\Model\RadianEventInput $radian_event_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createRadianEvent'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException

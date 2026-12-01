@@ -78,7 +78,8 @@ class RadianEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         'already_registered_elsewhere' => 'bool',
         'tacit' => 'bool',
         'created_at' => '\DateTime',
-        'updated_at' => '\DateTime'
+        'updated_at' => '\DateTime',
+        'file_urls' => '\Trevol\Generado\Model\RadianEventFileUrls'
     ];
 
     /**
@@ -109,7 +110,8 @@ class RadianEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         'already_registered_elsewhere' => null,
         'tacit' => null,
         'created_at' => 'date-time',
-        'updated_at' => 'date-time'
+        'updated_at' => 'date-time',
+        'file_urls' => null
     ];
 
     /**
@@ -138,7 +140,8 @@ class RadianEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         'already_registered_elsewhere' => false,
         'tacit' => false,
         'created_at' => false,
-        'updated_at' => true
+        'updated_at' => true,
+        'file_urls' => false
     ];
 
     /**
@@ -247,7 +250,8 @@ class RadianEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         'already_registered_elsewhere' => 'already_registered_elsewhere',
         'tacit' => 'tacit',
         'created_at' => 'created_at',
-        'updated_at' => 'updated_at'
+        'updated_at' => 'updated_at',
+        'file_urls' => 'file_urls'
     ];
 
     /**
@@ -276,7 +280,8 @@ class RadianEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         'already_registered_elsewhere' => 'setAlreadyRegisteredElsewhere',
         'tacit' => 'setTacit',
         'created_at' => 'setCreatedAt',
-        'updated_at' => 'setUpdatedAt'
+        'updated_at' => 'setUpdatedAt',
+        'file_urls' => 'setFileUrls'
     ];
 
     /**
@@ -305,7 +310,8 @@ class RadianEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         'already_registered_elsewhere' => 'getAlreadyRegisteredElsewhere',
         'tacit' => 'getTacit',
         'created_at' => 'getCreatedAt',
-        'updated_at' => 'getUpdatedAt'
+        'updated_at' => 'getUpdatedAt',
+        'file_urls' => 'getFileUrls'
     ];
 
     /**
@@ -386,6 +392,7 @@ class RadianEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('tacit', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
+        $this->setIfExists('file_urls', $data ?? [], null);
     }
 
     /**
@@ -1042,6 +1049,33 @@ class RadianEvent implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['updated_at'] = $updated_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets file_urls
+     *
+     * @return \Trevol\Generado\Model\RadianEventFileUrls|null
+     */
+    public function getFileUrls()
+    {
+        return $this->container['file_urls'];
+    }
+
+    /**
+     * Sets file_urls
+     *
+     * @param \Trevol\Generado\Model\RadianEventFileUrls|null $file_urls La URL de cada archivo (la misma ruta `GET …/{id}/{archivo}`, con tu llave), o `null` mientras la DIAN no lo valida.
+     *
+     * @return self
+     */
+    public function setFileUrls($file_urls)
+    {
+        if (is_null($file_urls)) {
+            throw new \InvalidArgumentException('non-nullable file_urls cannot be null');
+        }
+        $this->container['file_urls'] = $file_urls;
 
         return $this;
     }

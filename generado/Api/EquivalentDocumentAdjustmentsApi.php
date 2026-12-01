@@ -162,7 +162,7 @@ class EquivalentDocumentAdjustmentsApi
      *
      * @param  string $id id (required)
      * @param  \Trevol\Generado\Model\EquivalentDocumentAdjustmentInput $equivalent_document_adjustment_input equivalent_document_adjustment_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['correctEquivalentDocumentAdjustment'] to see the possible values for this operation
      *
      * @throws \Trevol\Generado\ApiException on non-2xx response or if the response body is not in the expected format
@@ -182,7 +182,7 @@ class EquivalentDocumentAdjustmentsApi
      *
      * @param  string $id (required)
      * @param  \Trevol\Generado\Model\EquivalentDocumentAdjustmentInput $equivalent_document_adjustment_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['correctEquivalentDocumentAdjustment'] to see the possible values for this operation
      *
      * @throws \Trevol\Generado\ApiException on non-2xx response or if the response body is not in the expected format
@@ -325,7 +325,7 @@ class EquivalentDocumentAdjustmentsApi
      *
      * @param  string $id (required)
      * @param  \Trevol\Generado\Model\EquivalentDocumentAdjustmentInput $equivalent_document_adjustment_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['correctEquivalentDocumentAdjustment'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -348,7 +348,7 @@ class EquivalentDocumentAdjustmentsApi
      *
      * @param  string $id (required)
      * @param  \Trevol\Generado\Model\EquivalentDocumentAdjustmentInput $equivalent_document_adjustment_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['correctEquivalentDocumentAdjustment'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -400,7 +400,7 @@ class EquivalentDocumentAdjustmentsApi
      *
      * @param  string $id (required)
      * @param  \Trevol\Generado\Model\EquivalentDocumentAdjustmentInput $equivalent_document_adjustment_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['correctEquivalentDocumentAdjustment'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -526,7 +526,7 @@ class EquivalentDocumentAdjustmentsApi
      * Emitir una nota de ajuste del documento equivalente
      *
      * @param  \Trevol\Generado\Model\EquivalentDocumentAdjustmentInput $equivalent_document_adjustment_input equivalent_document_adjustment_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createEquivalentDocumentAdjustment'] to see the possible values for this operation
      *
      * @throws \Trevol\Generado\ApiException on non-2xx response or if the response body is not in the expected format
@@ -545,7 +545,7 @@ class EquivalentDocumentAdjustmentsApi
      * Emitir una nota de ajuste del documento equivalente
      *
      * @param  \Trevol\Generado\Model\EquivalentDocumentAdjustmentInput $equivalent_document_adjustment_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createEquivalentDocumentAdjustment'] to see the possible values for this operation
      *
      * @throws \Trevol\Generado\ApiException on non-2xx response or if the response body is not in the expected format
@@ -743,7 +743,7 @@ class EquivalentDocumentAdjustmentsApi
      * Emitir una nota de ajuste del documento equivalente
      *
      * @param  \Trevol\Generado\Model\EquivalentDocumentAdjustmentInput $equivalent_document_adjustment_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createEquivalentDocumentAdjustment'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -765,7 +765,7 @@ class EquivalentDocumentAdjustmentsApi
      * Emitir una nota de ajuste del documento equivalente
      *
      * @param  \Trevol\Generado\Model\EquivalentDocumentAdjustmentInput $equivalent_document_adjustment_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createEquivalentDocumentAdjustment'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -816,7 +816,7 @@ class EquivalentDocumentAdjustmentsApi
      * Create request for operation 'createEquivalentDocumentAdjustment'
      *
      * @param  \Trevol\Generado\Model\EquivalentDocumentAdjustmentInput $equivalent_document_adjustment_input (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createEquivalentDocumentAdjustment'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -3490,7 +3490,7 @@ class EquivalentDocumentAdjustmentsApi
      * Reenviar el correo de una nota de ajuste del documento equivalente
      *
      * @param  string $id id (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  \Trevol\Generado\Model\EmailResendRequest|null $email_resend_request email_resend_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['sendEquivalentDocumentAdjustmentEmail'] to see the possible values for this operation
      *
@@ -3510,7 +3510,7 @@ class EquivalentDocumentAdjustmentsApi
      * Reenviar el correo de una nota de ajuste del documento equivalente
      *
      * @param  string $id (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  \Trevol\Generado\Model\EmailResendRequest|null $email_resend_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['sendEquivalentDocumentAdjustmentEmail'] to see the possible values for this operation
      *
@@ -3681,7 +3681,7 @@ class EquivalentDocumentAdjustmentsApi
      * Reenviar el correo de una nota de ajuste del documento equivalente
      *
      * @param  string $id (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  \Trevol\Generado\Model\EmailResendRequest|null $email_resend_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['sendEquivalentDocumentAdjustmentEmail'] to see the possible values for this operation
      *
@@ -3704,7 +3704,7 @@ class EquivalentDocumentAdjustmentsApi
      * Reenviar el correo de una nota de ajuste del documento equivalente
      *
      * @param  string $id (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  \Trevol\Generado\Model\EmailResendRequest|null $email_resend_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['sendEquivalentDocumentAdjustmentEmail'] to see the possible values for this operation
      *
@@ -3756,7 +3756,7 @@ class EquivalentDocumentAdjustmentsApi
      * Create request for operation 'sendEquivalentDocumentAdjustmentEmail'
      *
      * @param  string $id (required)
-     * @param  string|null $idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+     * @param  string|null $idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
      * @param  \Trevol\Generado\Model\EmailResendRequest|null $email_resend_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['sendEquivalentDocumentAdjustmentEmail'] to see the possible values for this operation
      *

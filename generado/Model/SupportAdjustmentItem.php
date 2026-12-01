@@ -65,7 +65,8 @@ class SupportAdjustmentItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'taxes' => '\Trevol\Generado\Model\SupportItemTax[]',
         'discounts' => '\Trevol\Generado\Model\ItemAllowance[]',
         'charges' => '\Trevol\Generado\Model\SupportItemCharge[]',
-        'standard_code' => '\Trevol\Generado\Model\StandardCode'
+        'standard_code' => '\Trevol\Generado\Model\StandardCode',
+        'vat' => 'string'
     ];
 
     /**
@@ -84,7 +85,8 @@ class SupportAdjustmentItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'taxes' => null,
         'discounts' => null,
         'charges' => null,
-        'standard_code' => null
+        'standard_code' => null,
+        'vat' => null
     ];
 
     /**
@@ -101,7 +103,8 @@ class SupportAdjustmentItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'taxes' => false,
         'discounts' => false,
         'charges' => false,
-        'standard_code' => false
+        'standard_code' => false,
+        'vat' => false
     ];
 
     /**
@@ -198,7 +201,8 @@ class SupportAdjustmentItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'taxes' => 'taxes',
         'discounts' => 'discounts',
         'charges' => 'charges',
-        'standard_code' => 'standard_code'
+        'standard_code' => 'standard_code',
+        'vat' => 'vat'
     ];
 
     /**
@@ -215,7 +219,8 @@ class SupportAdjustmentItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'taxes' => 'setTaxes',
         'discounts' => 'setDiscounts',
         'charges' => 'setCharges',
-        'standard_code' => 'setStandardCode'
+        'standard_code' => 'setStandardCode',
+        'vat' => 'setVat'
     ];
 
     /**
@@ -232,7 +237,8 @@ class SupportAdjustmentItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'taxes' => 'getTaxes',
         'discounts' => 'getDiscounts',
         'charges' => 'getCharges',
-        'standard_code' => 'getStandardCode'
+        'standard_code' => 'getStandardCode',
+        'vat' => 'getVat'
     ];
 
     /**
@@ -301,6 +307,7 @@ class SupportAdjustmentItem implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('discounts', $data ?? [], null);
         $this->setIfExists('charges', $data ?? [], null);
         $this->setIfExists('standard_code', $data ?? [], null);
+        $this->setIfExists('vat', $data ?? [], null);
     }
 
     /**
@@ -593,6 +600,33 @@ class SupportAdjustmentItem implements ModelInterface, ArrayAccess, \JsonSeriali
             throw new \InvalidArgumentException('non-nullable standard_code cannot be null');
         }
         $this->container['standard_code'] = $standard_code;
+
+        return $this;
+    }
+
+    /**
+     * Gets vat
+     *
+     * @return string|null
+     */
+    public function getVat()
+    {
+        return $this->container['vat'];
+    }
+
+    /**
+     * Sets vat
+     *
+     * @param string|null $vat Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`.
+     *
+     * @return self
+     */
+    public function setVat($vat)
+    {
+        if (is_null($vat)) {
+            throw new \InvalidArgumentException('non-nullable vat cannot be null');
+        }
+        $this->container['vat'] = $vat;
 
         return $this;
     }

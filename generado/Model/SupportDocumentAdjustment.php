@@ -84,7 +84,8 @@ class SupportDocumentAdjustment implements ModelInterface, ArrayAccess, \JsonSer
         'allowance_charges' => '\Trevol\Generado\Model\AllowanceCharge[]',
         'concept' => 'string',
         'description' => 'string',
-        'support_document' => '\Trevol\Generado\Model\SupportDocumentReference'
+        'support_document' => '\Trevol\Generado\Model\SupportDocumentReference',
+        'file_urls' => '\Trevol\Generado\Model\SupportDocumentFileUrls'
     ];
 
     /**
@@ -121,7 +122,8 @@ class SupportDocumentAdjustment implements ModelInterface, ArrayAccess, \JsonSer
         'allowance_charges' => null,
         'concept' => null,
         'description' => null,
-        'support_document' => null
+        'support_document' => null,
+        'file_urls' => null
     ];
 
     /**
@@ -156,7 +158,8 @@ class SupportDocumentAdjustment implements ModelInterface, ArrayAccess, \JsonSer
         'allowance_charges' => false,
         'concept' => false,
         'description' => false,
-        'support_document' => false
+        'support_document' => false,
+        'file_urls' => false
     ];
 
     /**
@@ -271,7 +274,8 @@ class SupportDocumentAdjustment implements ModelInterface, ArrayAccess, \JsonSer
         'allowance_charges' => 'allowance_charges',
         'concept' => 'concept',
         'description' => 'description',
-        'support_document' => 'support_document'
+        'support_document' => 'support_document',
+        'file_urls' => 'file_urls'
     ];
 
     /**
@@ -306,7 +310,8 @@ class SupportDocumentAdjustment implements ModelInterface, ArrayAccess, \JsonSer
         'allowance_charges' => 'setAllowanceCharges',
         'concept' => 'setConcept',
         'description' => 'setDescription',
-        'support_document' => 'setSupportDocument'
+        'support_document' => 'setSupportDocument',
+        'file_urls' => 'setFileUrls'
     ];
 
     /**
@@ -341,7 +346,8 @@ class SupportDocumentAdjustment implements ModelInterface, ArrayAccess, \JsonSer
         'allowance_charges' => 'getAllowanceCharges',
         'concept' => 'getConcept',
         'description' => 'getDescription',
-        'support_document' => 'getSupportDocument'
+        'support_document' => 'getSupportDocument',
+        'file_urls' => 'getFileUrls'
     ];
 
     /**
@@ -428,6 +434,7 @@ class SupportDocumentAdjustment implements ModelInterface, ArrayAccess, \JsonSer
         $this->setIfExists('concept', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('support_document', $data ?? [], null);
+        $this->setIfExists('file_urls', $data ?? [], null);
     }
 
     /**
@@ -1253,6 +1260,33 @@ class SupportDocumentAdjustment implements ModelInterface, ArrayAccess, \JsonSer
             throw new \InvalidArgumentException('non-nullable support_document cannot be null');
         }
         $this->container['support_document'] = $support_document;
+
+        return $this;
+    }
+
+    /**
+     * Gets file_urls
+     *
+     * @return \Trevol\Generado\Model\SupportDocumentFileUrls|null
+     */
+    public function getFileUrls()
+    {
+        return $this->container['file_urls'];
+    }
+
+    /**
+     * Sets file_urls
+     *
+     * @param \Trevol\Generado\Model\SupportDocumentFileUrls|null $file_urls La URL de cada archivo (la misma ruta `GET …/{id}/{archivo}`, con tu llave), o `null` mientras la DIAN no lo valida.
+     *
+     * @return self
+     */
+    public function setFileUrls($file_urls)
+    {
+        if (is_null($file_urls)) {
+            throw new \InvalidArgumentException('non-nullable file_urls cannot be null');
+        }
+        $this->container['file_urls'] = $file_urls;
 
         return $this;
     }

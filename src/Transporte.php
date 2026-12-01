@@ -26,6 +26,8 @@ final class Transporte
     private const REINTENTABLES = [429, 500, 502, 503, 504];
     private const EN_CURSO = ['request_in_progress', 'previous_event_pending'];
     private const PROBLEMA = 'application/problem+json';
+    /** El prefijo de la Idempotency-Key que genera el SDK (la de la persona nunca se toca). */
+    public const PREFIJO_CLAVE = 'trevol-sdk:';
     public const SOLO_ADMINISTRACION = 'Las operaciones de $trevol->account piden una llave de administración (tva_test_… o tva_live_…); '
         . 'una llave tvl_ es de una sola empresa. La crea el titular de la cuenta en https://platform.trevol.si/administracion.';
 
@@ -192,7 +194,9 @@ final class Transporte
                         self::validarClave($dada);
                         $clave = $dada;
                     } else {
-                        $clave = ($o->uuid)();
+                        // La automática lleva el prefijo `trevol-sdk:`: el servidor, al verlo en la creación de un documento con `external_id`, usa el
+                        // `external_id` como clave, y así un reintento después de reiniciar el proceso (otra clave automática) repite el mismo documento en vez de un 409.
+                        $clave = self::PREFIJO_CLAVE . ($o->uuid)();
                     }
                     $request = $request->withHeader('Idempotency-Key', $clave);
                 } else {

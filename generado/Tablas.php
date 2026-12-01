@@ -8,11 +8,31 @@ namespace Trevol\Generado;
 
 final class Tablas
 {
-    public const VERSION = '0.7.0';
+    public const VERSION = '0.8.0';
     public const API_VERSION = '2026-11-28';
 
     /** seguro: GET, preview, PATCH y todo POST/PUT con Idempotency-Key que no devuelva un secreto una sola vez. solo_429: el resto. llave: api_o_administracion (tvl_, o tva_ con Trevol-Company y Trevol-Environment), administracion (solo tva_) o ninguna. */
     public const OPERACIONES = [
+        [
+            'operationId' => 'acceptDianDocument',
+            'metodo' => 'POST',
+            'ruta' => '/dian_documents/{id}/accept',
+            'recurso' => 'DianDocuments',
+            'idempotente' => true,
+            'reintento' => 'seguro',
+            'binario' => null,
+            'llave' => 'api_o_administracion',
+        ],
+        [
+            'operationId' => 'acknowledgeDianDocument',
+            'metodo' => 'POST',
+            'ruta' => '/dian_documents/{id}/acknowledge',
+            'recurso' => 'DianDocuments',
+            'idempotente' => true,
+            'reintento' => 'seguro',
+            'binario' => null,
+            'llave' => 'api_o_administracion',
+        ],
         [
             'operationId' => 'archivePdfDesign',
             'metodo' => 'POST',
@@ -40,6 +60,26 @@ final class Tablas
             'recurso' => 'NumberingRequests',
             'idempotente' => false,
             'reintento' => 'solo_429',
+            'binario' => null,
+            'llave' => 'api_o_administracion',
+        ],
+        [
+            'operationId' => 'claimDianDocument',
+            'metodo' => 'POST',
+            'ruta' => '/dian_documents/{id}/claim',
+            'recurso' => 'DianDocuments',
+            'idempotente' => true,
+            'reintento' => 'seguro',
+            'binario' => null,
+            'llave' => 'api_o_administracion',
+        ],
+        [
+            'operationId' => 'confirmDianDocumentReceipt',
+            'metodo' => 'POST',
+            'ruta' => '/dian_documents/{id}/confirm_receipt',
+            'recurso' => 'DianDocuments',
+            'idempotente' => true,
+            'reintento' => 'seguro',
             'binario' => null,
             'llave' => 'api_o_administracion',
         ],
@@ -238,6 +278,26 @@ final class Tablas
             'metodo' => 'POST',
             'ruta' => '/invoice_batches',
             'recurso' => 'InvoiceBatches',
+            'idempotente' => true,
+            'reintento' => 'seguro',
+            'binario' => null,
+            'llave' => 'api_o_administracion',
+        ],
+        [
+            'operationId' => 'createInvoiceCreditNote',
+            'metodo' => 'POST',
+            'ruta' => '/invoices/{id}/credit_notes',
+            'recurso' => 'Invoices',
+            'idempotente' => true,
+            'reintento' => 'seguro',
+            'binario' => null,
+            'llave' => 'api_o_administracion',
+        ],
+        [
+            'operationId' => 'createInvoiceTacitAcceptance',
+            'metodo' => 'POST',
+            'ruta' => '/invoices/{id}/tacit_acceptance',
+            'recurso' => 'Invoices',
             'idempotente' => true,
             'reintento' => 'seguro',
             'binario' => null,
@@ -1809,6 +1869,16 @@ final class Tablas
             'ruta' => '/webhook_endpoints/{id}',
             'recurso' => 'WebhookEndpoints',
             'idempotente' => false,
+            'reintento' => 'seguro',
+            'binario' => null,
+            'llave' => 'api_o_administracion',
+        ],
+        [
+            'operationId' => 'voidInvoice',
+            'metodo' => 'POST',
+            'ruta' => '/invoices/{id}/void',
+            'recurso' => 'Invoices',
+            'idempotente' => true,
             'reintento' => 'seguro',
             'binario' => null,
             'llave' => 'api_o_administracion',

@@ -194,7 +194,7 @@ final class LlaveAdministracionTest extends TestCase
         $b->trevol->invoices->createInvoice(Banco::ENTRADA_FACTURA);
         $c = $b->peticiones[0]['cabeceras'];
         $this->assertSame(['live', Banco::EMPRESA], [$c['trevol-environment'], $c['trevol-company']]);
-        $this->assertSame('00000000-0000-4000-8000-000000000001', $c['idempotency-key']);
+        $this->assertSame('trevol-sdk:00000000-0000-4000-8000-000000000001', $c['idempotency-key']);
     }
 
     public function testConTvaSinEmpresaUnaRutaDeEmpresaLanzaAntesDeLaRed(): void
@@ -383,7 +383,7 @@ final class LlaveAdministracionTest extends TestCase
         $andes = $b->trevol->withCompany(Banco::EMPRESA);
         $andes->invoices->createInvoice(Banco::ENTRADA_FACTURA);
         $this->assertCount(2, $b->peticiones);
-        $this->assertSame(['00000000-0000-4000-8000-000000000001'], array_values(array_unique(
+        $this->assertSame(['trevol-sdk:00000000-0000-4000-8000-000000000001'], array_values(array_unique(
             array_map(static fn ($p) => $p['cabeceras']['idempotency-key'], $b->peticiones)
         )));
         $this->assertCount(1, $b->esperas);
@@ -468,7 +468,7 @@ final class LlaveAdministracionTest extends TestCase
         $this->assertCount(2, $b->peticiones);
         foreach ($b->peticiones as $p) {
             $this->assertSame(['POST', '/v1/account/companies'], [$p['metodo'], $p['ruta']]);
-            $this->assertSame('00000000-0000-4000-8000-000000000001', $p['cabeceras']['idempotency-key']);
+            $this->assertSame('trevol-sdk:00000000-0000-4000-8000-000000000001', $p['cabeceras']['idempotency-key']);
             $this->assertSame(['nit' => '901234567', 'name' => 'FERRETERÍA EL ROBLE SAS', 'email' => 'facturacion@elroble.example'], json_decode($p['cuerpo'], true));
             $this->sinCabecerasDeEmpresa($p['cabeceras']);
         }
@@ -499,7 +499,7 @@ final class LlaveAdministracionTest extends TestCase
             $b->trevol->account->createAccountCompanyApiKey(Banco::EMPRESA, $entrada);
             $this->fail('debía lanzar');
         } catch (DianUnavailableException $e) {
-            $this->assertSame('00000000-0000-4000-8000-000000000001', $e->getIdempotencyKey());
+            $this->assertSame('trevol-sdk:00000000-0000-4000-8000-000000000001', $e->getIdempotencyKey());
         }
         $this->assertCount(1, $b->peticiones);
         $this->assertSame([], $b->esperas);
@@ -555,7 +555,7 @@ final class LlaveAdministracionTest extends TestCase
         } catch (ConflictException $e) {
             $this->assertSame('company_exists', $e->getTrevolCode());
             $this->assertSame(Banco::EMPRESA, $e->getProblem()['company']['id']);
-            $this->assertSame('00000000-0000-4000-8000-000000000001', $e->getIdempotencyKey());
+            $this->assertSame('trevol-sdk:00000000-0000-4000-8000-000000000001', $e->getIdempotencyKey());
         }
         $this->assertCount(1, $b->peticiones);
     }

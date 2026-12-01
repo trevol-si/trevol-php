@@ -35,7 +35,7 @@ use \Trevol\Generado\ObjectSerializer;
  * InvoiceBatchInvoiceInput Class Doc Comment
  *
  * @category Class
- * @description El cuerpo de &#x60;POST /v1/invoices&#x60; (los campos y las reglas de InvoiceInput) más su &#x60;idempotency_key&#x60;. Sin &#x60;contingency&#x60; (la 03 va sola). Cada factura puede elegir su numeración con &#x60;numbering&#x60;; si no sirve, esa factura queda &#x60;failed&#x60; sin numerarse.
+ * @description El cuerpo de &#x60;POST /v1/invoices&#x60; (los campos y las reglas de InvoiceInput) y, si quieres, su &#x60;idempotency_key&#x60;. Sin &#x60;contingency&#x60; (la 03 va sola). Cada factura puede elegir su numeración con &#x60;numbering&#x60;; si no sirve, esa factura queda &#x60;failed&#x60; sin numerarse.
  * @package  Trevol\Generado
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -422,9 +422,6 @@ class InvoiceBatchInvoiceInput implements ModelInterface, ArrayAccess, \JsonSeri
     {
         $invalidProperties = [];
 
-        if ($this->container['idempotency_key'] === null) {
-            $invalidProperties[] = "'idempotency_key' can't be null";
-        }
         if ($this->container['items'] === null) {
             $invalidProperties[] = "'items' can't be null";
         }
@@ -446,7 +443,7 @@ class InvoiceBatchInvoiceInput implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Gets idempotency_key
      *
-     * @return string
+     * @return string|null
      */
     public function getIdempotencyKey()
     {
@@ -456,7 +453,7 @@ class InvoiceBatchInvoiceInput implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets idempotency_key
      *
-     * @param string $idempotency_key La Idempotency-Key de ESTA factura (la misma que usarías en POST /v1/invoices): única en el lote y distinta de la del lote.
+     * @param string|null $idempotency_key Opcional: la Idempotency-Key de ESTA factura (la misma que usarías en POST /v1/invoices), única en el lote y distinta de la del lote. Sin ella, la factura usa su `external_id` como clave (como POST /v1/invoices).
      *
      * @return self
      */

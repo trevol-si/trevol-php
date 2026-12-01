@@ -78,7 +78,8 @@ class ItemInput implements ModelInterface, ArrayAccess, \JsonSerializable
         'mandator' => '\Trevol\Generado\Model\ItemMandator',
         'consignment' => '\Trevol\Generado\Model\ItemConsignment',
         'notary' => '\Trevol\Generado\Model\ItemNotary',
-        'properties' => '\Trevol\Generado\Model\ItemProperty[]'
+        'properties' => '\Trevol\Generado\Model\ItemProperty[]',
+        'vat' => 'string'
     ];
 
     /**
@@ -109,7 +110,8 @@ class ItemInput implements ModelInterface, ArrayAccess, \JsonSerializable
         'mandator' => null,
         'consignment' => null,
         'notary' => null,
-        'properties' => null
+        'properties' => null,
+        'vat' => null
     ];
 
     /**
@@ -138,7 +140,8 @@ class ItemInput implements ModelInterface, ArrayAccess, \JsonSerializable
         'mandator' => false,
         'consignment' => false,
         'notary' => false,
-        'properties' => false
+        'properties' => false,
+        'vat' => false
     ];
 
     /**
@@ -247,7 +250,8 @@ class ItemInput implements ModelInterface, ArrayAccess, \JsonSerializable
         'mandator' => 'mandator',
         'consignment' => 'consignment',
         'notary' => 'notary',
-        'properties' => 'properties'
+        'properties' => 'properties',
+        'vat' => 'vat'
     ];
 
     /**
@@ -276,7 +280,8 @@ class ItemInput implements ModelInterface, ArrayAccess, \JsonSerializable
         'mandator' => 'setMandator',
         'consignment' => 'setConsignment',
         'notary' => 'setNotary',
-        'properties' => 'setProperties'
+        'properties' => 'setProperties',
+        'vat' => 'setVat'
     ];
 
     /**
@@ -305,7 +310,8 @@ class ItemInput implements ModelInterface, ArrayAccess, \JsonSerializable
         'mandator' => 'getMandator',
         'consignment' => 'getConsignment',
         'notary' => 'getNotary',
-        'properties' => 'getProperties'
+        'properties' => 'getProperties',
+        'vat' => 'getVat'
     ];
 
     /**
@@ -349,6 +355,21 @@ class ItemInput implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
+    public const INCOME_OWN = 'own';
+    public const INCOME_THIRD_PARTY = 'third_party';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getIncomeAllowableValues()
+    {
+        return [
+            self::INCOME_OWN,
+            self::INCOME_THIRD_PARTY,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -386,6 +407,7 @@ class ItemInput implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('consignment', $data ?? [], null);
         $this->setIfExists('notary', $data ?? [], null);
         $this->setIfExists('properties', $data ?? [], null);
+        $this->setIfExists('vat', $data ?? [], null);
     }
 
     /**
@@ -414,6 +436,15 @@ class ItemInput implements ModelInterface, ArrayAccess, \JsonSerializable
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        $allowedValues = $this->getIncomeAllowableValues();
+        if (!is_null($this->container['income']) && !in_array($this->container['income'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'income', must be one of '%s'",
+                $this->container['income'],
+                implode("', '", $allowedValues)
+            );
+        }
 
         return $invalidProperties;
     }
@@ -875,7 +906,7 @@ class ItemInput implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets income
      *
-     * @param string|null $income Mandatos (11): \"own\" (por defecto) o \"third_party\" (con `mandator`). Solo en facturas. Valores conocidos: `own`, `third_party`.
+     * @param string|null $income Mandatos (11): \"own\" (por defecto) o \"third_party\" (con `mandator`). Solo en facturas.
      *
      * @return self
      */
@@ -883,6 +914,16 @@ class ItemInput implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         if (is_null($income)) {
             throw new \InvalidArgumentException('non-nullable income cannot be null');
+        }
+        $allowedValues = $this->getIncomeAllowableValues();
+        if (!in_array($income, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'income', must be one of '%s'",
+                    $income,
+                    implode("', '", $allowedValues)
+                )
+            );
         }
         $this->container['income'] = $income;
 
@@ -993,6 +1034,33 @@ class ItemInput implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable properties cannot be null');
         }
         $this->container['properties'] = $properties;
+
+        return $this;
+    }
+
+    /**
+     * Gets vat
+     *
+     * @return string|null
+     */
+    public function getVat()
+    {
+        return $this->container['vat'];
+    }
+
+    /**
+     * Sets vat
+     *
+     * @param string|null $vat Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`.
+     *
+     * @return self
+     */
+    public function setVat($vat)
+    {
+        if (is_null($vat)) {
+            throw new \InvalidArgumentException('non-nullable vat cannot be null');
+        }
+        $this->container['vat'] = $vat;
 
         return $this;
     }

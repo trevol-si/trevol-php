@@ -67,7 +67,8 @@ class SupportItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'charges' => '\Trevol\Generado\Model\SupportItemCharge[]',
         'withholdings' => '\Trevol\Generado\Model\SupportItemWithholding[]',
         'standard_code' => '\Trevol\Generado\Model\StandardCode',
-        'purchase_date' => '\DateTime'
+        'purchase_date' => '\DateTime',
+        'vat' => 'string'
     ];
 
     /**
@@ -88,7 +89,8 @@ class SupportItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'charges' => null,
         'withholdings' => null,
         'standard_code' => null,
-        'purchase_date' => 'date'
+        'purchase_date' => 'date',
+        'vat' => null
     ];
 
     /**
@@ -107,7 +109,8 @@ class SupportItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'charges' => false,
         'withholdings' => false,
         'standard_code' => false,
-        'purchase_date' => false
+        'purchase_date' => false,
+        'vat' => false
     ];
 
     /**
@@ -206,7 +209,8 @@ class SupportItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'charges' => 'charges',
         'withholdings' => 'withholdings',
         'standard_code' => 'standard_code',
-        'purchase_date' => 'purchase_date'
+        'purchase_date' => 'purchase_date',
+        'vat' => 'vat'
     ];
 
     /**
@@ -225,7 +229,8 @@ class SupportItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'charges' => 'setCharges',
         'withholdings' => 'setWithholdings',
         'standard_code' => 'setStandardCode',
-        'purchase_date' => 'setPurchaseDate'
+        'purchase_date' => 'setPurchaseDate',
+        'vat' => 'setVat'
     ];
 
     /**
@@ -244,7 +249,8 @@ class SupportItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'charges' => 'getCharges',
         'withholdings' => 'getWithholdings',
         'standard_code' => 'getStandardCode',
-        'purchase_date' => 'getPurchaseDate'
+        'purchase_date' => 'getPurchaseDate',
+        'vat' => 'getVat'
     ];
 
     /**
@@ -315,6 +321,7 @@ class SupportItem implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('withholdings', $data ?? [], null);
         $this->setIfExists('standard_code', $data ?? [], null);
         $this->setIfExists('purchase_date', $data ?? [], null);
+        $this->setIfExists('vat', $data ?? [], null);
     }
 
     /**
@@ -661,6 +668,33 @@ class SupportItem implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable purchase_date cannot be null');
         }
         $this->container['purchase_date'] = $purchase_date;
+
+        return $this;
+    }
+
+    /**
+     * Gets vat
+     *
+     * @return string|null
+     */
+    public function getVat()
+    {
+        return $this->container['vat'];
+    }
+
+    /**
+     * Sets vat
+     *
+     * @param string|null $vat Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`.
+     *
+     * @return self
+     */
+    public function setVat($vat)
+    {
+        if (is_null($vat)) {
+            throw new \InvalidArgumentException('non-nullable vat cannot be null');
+        }
+        $this->container['vat'] = $vat;
 
         return $this;
     }

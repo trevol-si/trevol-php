@@ -72,7 +72,8 @@ class CatalogEquivalentAdjustmentItem implements ModelInterface, ArrayAccess, \J
         'brand' => 'string',
         'model' => 'string',
         'income' => 'string',
-        'mandator' => '\Trevol\Generado\Model\ItemMandator'
+        'mandator' => '\Trevol\Generado\Model\ItemMandator',
+        'vat' => 'string'
     ];
 
     /**
@@ -97,7 +98,8 @@ class CatalogEquivalentAdjustmentItem implements ModelInterface, ArrayAccess, \J
         'brand' => null,
         'model' => null,
         'income' => null,
-        'mandator' => null
+        'mandator' => null,
+        'vat' => null
     ];
 
     /**
@@ -120,7 +122,8 @@ class CatalogEquivalentAdjustmentItem implements ModelInterface, ArrayAccess, \J
         'brand' => false,
         'model' => false,
         'income' => false,
-        'mandator' => false
+        'mandator' => false,
+        'vat' => false
     ];
 
     /**
@@ -223,7 +226,8 @@ class CatalogEquivalentAdjustmentItem implements ModelInterface, ArrayAccess, \J
         'brand' => 'brand',
         'model' => 'model',
         'income' => 'income',
-        'mandator' => 'mandator'
+        'mandator' => 'mandator',
+        'vat' => 'vat'
     ];
 
     /**
@@ -246,7 +250,8 @@ class CatalogEquivalentAdjustmentItem implements ModelInterface, ArrayAccess, \J
         'brand' => 'setBrand',
         'model' => 'setModel',
         'income' => 'setIncome',
-        'mandator' => 'setMandator'
+        'mandator' => 'setMandator',
+        'vat' => 'setVat'
     ];
 
     /**
@@ -269,7 +274,8 @@ class CatalogEquivalentAdjustmentItem implements ModelInterface, ArrayAccess, \J
         'brand' => 'getBrand',
         'model' => 'getModel',
         'income' => 'getIncome',
-        'mandator' => 'getMandator'
+        'mandator' => 'getMandator',
+        'vat' => 'getVat'
     ];
 
     /**
@@ -344,6 +350,7 @@ class CatalogEquivalentAdjustmentItem implements ModelInterface, ArrayAccess, \J
         $this->setIfExists('model', $data ?? [], null);
         $this->setIfExists('income', $data ?? [], null);
         $this->setIfExists('mandator', $data ?? [], null);
+        $this->setIfExists('vat', $data ?? [], null);
     }
 
     /**
@@ -789,6 +796,33 @@ class CatalogEquivalentAdjustmentItem implements ModelInterface, ArrayAccess, \J
             throw new \InvalidArgumentException('non-nullable mandator cannot be null');
         }
         $this->container['mandator'] = $mandator;
+
+        return $this;
+    }
+
+    /**
+     * Gets vat
+     *
+     * @return string|null
+     */
+    public function getVat()
+    {
+        return $this->container['vat'];
+    }
+
+    /**
+     * Sets vat
+     *
+     * @param string|null $vat Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`.
+     *
+     * @return self
+     */
+    public function setVat($vat)
+    {
+        if (is_null($vat)) {
+            throw new \InvalidArgumentException('non-nullable vat cannot be null');
+        }
+        $this->container['vat'] = $vat;
 
         return $this;
     }

@@ -83,7 +83,8 @@ class SupportDocument implements ModelInterface, ArrayAccess, \JsonSerializable
         'references' => '\Trevol\Generado\Model\References',
         'allowance_charges' => '\Trevol\Generado\Model\AllowanceCharge[]',
         'transmission' => 'string',
-        'adjustment_note' => '\Trevol\Generado\Model\SupportAdjustmentReference'
+        'adjustment_note' => '\Trevol\Generado\Model\SupportAdjustmentReference',
+        'file_urls' => '\Trevol\Generado\Model\SupportDocumentFileUrls'
     ];
 
     /**
@@ -119,7 +120,8 @@ class SupportDocument implements ModelInterface, ArrayAccess, \JsonSerializable
         'references' => null,
         'allowance_charges' => null,
         'transmission' => null,
-        'adjustment_note' => null
+        'adjustment_note' => null,
+        'file_urls' => null
     ];
 
     /**
@@ -153,7 +155,8 @@ class SupportDocument implements ModelInterface, ArrayAccess, \JsonSerializable
         'references' => false,
         'allowance_charges' => false,
         'transmission' => false,
-        'adjustment_note' => true
+        'adjustment_note' => true,
+        'file_urls' => false
     ];
 
     /**
@@ -267,7 +270,8 @@ class SupportDocument implements ModelInterface, ArrayAccess, \JsonSerializable
         'references' => 'references',
         'allowance_charges' => 'allowance_charges',
         'transmission' => 'transmission',
-        'adjustment_note' => 'adjustment_note'
+        'adjustment_note' => 'adjustment_note',
+        'file_urls' => 'file_urls'
     ];
 
     /**
@@ -301,7 +305,8 @@ class SupportDocument implements ModelInterface, ArrayAccess, \JsonSerializable
         'references' => 'setReferences',
         'allowance_charges' => 'setAllowanceCharges',
         'transmission' => 'setTransmission',
-        'adjustment_note' => 'setAdjustmentNote'
+        'adjustment_note' => 'setAdjustmentNote',
+        'file_urls' => 'setFileUrls'
     ];
 
     /**
@@ -335,7 +340,8 @@ class SupportDocument implements ModelInterface, ArrayAccess, \JsonSerializable
         'references' => 'getReferences',
         'allowance_charges' => 'getAllowanceCharges',
         'transmission' => 'getTransmission',
-        'adjustment_note' => 'getAdjustmentNote'
+        'adjustment_note' => 'getAdjustmentNote',
+        'file_urls' => 'getFileUrls'
     ];
 
     /**
@@ -421,6 +427,7 @@ class SupportDocument implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('allowance_charges', $data ?? [], null);
         $this->setIfExists('transmission', $data ?? [], null);
         $this->setIfExists('adjustment_note', $data ?? [], null);
+        $this->setIfExists('file_urls', $data ?? [], null);
     }
 
     /**
@@ -1226,6 +1233,33 @@ class SupportDocument implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['adjustment_note'] = $adjustment_note;
+
+        return $this;
+    }
+
+    /**
+     * Gets file_urls
+     *
+     * @return \Trevol\Generado\Model\SupportDocumentFileUrls|null
+     */
+    public function getFileUrls()
+    {
+        return $this->container['file_urls'];
+    }
+
+    /**
+     * Sets file_urls
+     *
+     * @param \Trevol\Generado\Model\SupportDocumentFileUrls|null $file_urls La URL de cada archivo (la misma ruta `GET …/{id}/{archivo}`, con tu llave), o `null` mientras la DIAN no lo valida.
+     *
+     * @return self
+     */
+    public function setFileUrls($file_urls)
+    {
+        if (is_null($file_urls)) {
+            throw new \InvalidArgumentException('non-nullable file_urls cannot be null');
+        }
+        $this->container['file_urls'] = $file_urls;
 
         return $this;
     }
